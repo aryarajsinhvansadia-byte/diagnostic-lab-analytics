@@ -1,0 +1,10 @@
+# The database is a build artefact - regenerate it with:
+#   python3 data/generate_data.py
+# It is deterministic from a fixed seed, so committing an 11 MB binary that any
+# clone can rebuild in two seconds would only make the repo slower to clone.
+data/lab.db
+
+__pycache__/
+*.pyc
+.DS_Store
+.venv/

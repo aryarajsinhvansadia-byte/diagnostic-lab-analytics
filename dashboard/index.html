@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostic Lab Operations Dashboard</title>
+<style>
+  :root {
+    --bg:#f6f7f9; --panel:#fff; --ink:#14181f; --muted:#5b6572; --line:#e3e7ec;
+    --accent:#1f6feb; --warn:#c2410c; --bad:#b91c1c; --good:#15803d;
+    --bench:#94a3b8; --transit:#f59e0b; --reg:#cbd5e1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0e1116; --panel:#161b22; --ink:#e6edf3; --muted:#8b949e; --line:#262d36;
+            --accent:#58a6ff; --bench:#4b5563; --reg:#374151; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:32px 20px 64px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:28px; }
+  h1 { font-size:26px; margin:0 0 6px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); font-size:14px; }
+  .synthetic { display:inline-block; margin-top:12px; padding:5px 11px; border-radius:5px;
+    background:rgba(245,158,11,.13); color:var(--warn); font-size:12.5px; font-weight:600;
+    border:1px solid rgba(245,158,11,.3); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-bottom:32px; }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:16px 18px; }
+  .kpi .v { font-size:27px; font-weight:650; letter-spacing:-.02em; }
+  .kpi .l { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.05em; margin-top:3px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:9px;
+    padding:22px 24px; margin-bottom:20px; }
+  h2 { font-size:16.5px; margin:0 0 4px; }
+  .note { color:var(--muted); font-size:13.5px; margin:0 0 18px; max-width:74ch; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; min-width:520px; }
+  th,td { text-align:left; padding:8px 11px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .bad { color:var(--bad); font-weight:600; }
+  .good { color:var(--good); font-weight:600; }
+  .tag { font-size:11px; padding:2px 7px; border-radius:4px; background:var(--line); color:var(--muted); }
+  svg { display:block; max-width:100%; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:12px; }
+  .legend i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  .callout { border-left:3px solid var(--accent); padding:11px 15px; margin-top:18px;
+    background:rgba(31,111,235,.06); font-size:13.5px; border-radius:0 5px 5px 0; }
+  footer { color:var(--muted); font-size:12.5px; margin-top:36px; text-align:center; }
+</style>
+</head>
+<body><div class="wrap">
+
+<header>
+  <h1>Diagnostic Lab Operations Dashboard</h1>
+  <div class="sub">7 locations &middot; Jan 2025 – Jun 2026 &middot; 18,888 orders &middot; 49,312 tests</div>
+  <div class="synthetic">Synthetic dataset — no real patient, clinician or company data</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">74.1%</div><div class="l">SLA adherence</div></div>
+  <div class="kpi"><div class="v">₹2.70 Cr</div><div class="l">Billed (18 mo)</div></div>
+  <div class="kpi"><div class="v">4.84%</div><div class="l">Sample rejection</div></div>
+  <div class="kpi"><div class="v">49,312</div><div class="l">Tests processed</div></div>
+</div>
+
+<section>
+  <h2>Where turnaround time is actually lost</h2>
+  <p class="note">End-to-end TAT split into its three stages. Bench time is near-identical
+  everywhere &mdash; the entire gap between a hub lab and a collection centre is
+  transit. This is the finding that redirected the project away from hiring lab staff.</p>
+  <svg viewBox="0 0 860 284" role="img" aria-label="Stacked TAT stages by branch"><text x="198" y="31" font-size="12.5" fill="currentColor" text-anchor="end">Bharuch CC</text><rect x="210.0" y="18" width="16.8" height="18" fill="var(--reg)" rx="2"><title>registration: 0.7 h</title></rect><rect x="226.8" y="18" width="303.9" height="18" fill="var(--transit)" rx="2"><title>transit: 12.7 h</title></rect><text x="378.7" y="31" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">12.7</text><rect x="530.7" y="18" width="239.3" height="18" fill="var(--bench)" rx="2"><title>bench: 10.0 h</title></rect><text x="650.3" y="31" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">10.0</text><text x="778.0" y="31" font-size="12" fill="currentColor" opacity=".75">23.4 h</text><text x="198" y="65" font-size="12.5" fill="currentColor" text-anchor="end">Waghodia CC</text><rect x="210.0" y="52" width="19.1" height="18" fill="var(--reg)" rx="2"><title>registration: 0.8 h</title></rect><rect x="229.1" y="52" width="289.6" height="18" fill="var(--transit)" rx="2"><title>transit: 12.1 h</title></rect><text x="373.9" y="65" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">12.1</text><rect x="518.7" y="52" width="239.3" height="18" fill="var(--bench)" rx="2"><title>bench: 10.0 h</title></rect><text x="638.4" y="65" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">10.0</text><text x="766.0" y="65" font-size="12" fill="currentColor" opacity=".75">22.9 h</text><text x="198" y="99" font-size="12.5" fill="currentColor" text-anchor="end">Nizampura CC</text><rect x="210.0" y="86" width="16.8" height="18" fill="var(--reg)" rx="2"><title>registration: 0.7 h</title></rect><rect x="226.8" y="86" width="172.3" height="18" fill="var(--transit)" rx="2"><title>transit: 7.2 h</title></rect><text x="312.9" y="99" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">7.2</text><rect x="399.1" y="86" width="236.9" height="18" fill="var(--bench)" rx="2"><title>bench: 9.9 h</title></rect><text x="517.5" y="99" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">9.9</text><text x="644.0" y="99" font-size="12" fill="currentColor" opacity=".75">17.8 h</text><text x="198" y="133" font-size="12.5" fill="currentColor" text-anchor="end">Manjalpur CC</text><rect x="210.0" y="120" width="19.1" height="18" fill="var(--reg)" rx="2"><title>registration: 0.8 h</title></rect><rect x="229.1" y="120" width="86.2" height="18" fill="var(--transit)" rx="2"><title>transit: 3.6 h</title></rect><text x="272.2" y="133" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">3.6</text><rect x="315.3" y="120" width="236.9" height="18" fill="var(--bench)" rx="2"><title>bench: 9.9 h</title></rect><text x="433.8" y="133" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">9.9</text><text x="560.2" y="133" font-size="12" fill="currentColor" opacity=".75">14.3 h</text><text x="198" y="167" font-size="12.5" fill="currentColor" text-anchor="end">Karelibaug CC</text><rect x="210.0" y="154" width="19.1" height="18" fill="var(--reg)" rx="2"><title>registration: 0.8 h</title></rect><rect x="229.1" y="154" width="76.6" height="18" fill="var(--transit)" rx="2"><title>transit: 3.2 h</title></rect><text x="267.4" y="167" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">3.2</text><rect x="305.7" y="154" width="239.3" height="18" fill="var(--bench)" rx="2"><title>bench: 10.0 h</title></rect><text x="425.4" y="167" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">10.0</text><text x="553.0" y="167" font-size="12" fill="currentColor" opacity=".75">14.0 h</text><text x="198" y="201" font-size="12.5" fill="currentColor" text-anchor="end">Alkapuri Hub</text><rect x="210.0" y="188" width="28.7" height="18" fill="var(--reg)" rx="2"><title>registration: 1.2 h</title></rect><rect x="238.7" y="188" width="7.2" height="18" fill="var(--transit)" rx="2"><title>transit: 0.3 h</title></rect><rect x="245.9" y="188" width="227.4" height="18" fill="var(--bench)" rx="2"><title>bench: 9.5 h</title></rect><text x="359.6" y="201" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">9.5</text><text x="481.2" y="201" font-size="12" fill="currentColor" opacity=".75">11.0 h</text><text x="198" y="235" font-size="12.5" fill="currentColor" text-anchor="end">Gotri Hub</text><rect x="210.0" y="222" width="26.3" height="18" fill="var(--reg)" rx="2"><title>registration: 1.1 h</title></rect><rect x="236.3" y="222" width="7.2" height="18" fill="var(--transit)" rx="2"><title>transit: 0.3 h</title></rect><rect x="243.5" y="222" width="232.1" height="18" fill="var(--bench)" rx="2"><title>bench: 9.7 h</title></rect><text x="359.6" y="235" font-size="10.5" fill="#0b0f14" text-anchor="middle" font-weight="600">9.7</text><text x="483.6" y="235" font-size="12" fill="currentColor" opacity=".75">11.1 h</text></svg>
+  <div class="legend">
+    <span><i style="background:var(--reg)"></i>Registration</span>
+    <span><i style="background:var(--transit)"></i>Transit</span>
+    <span><i style="background:var(--bench)"></i>Bench time</span>
+  </div>
+  <div class="callout"><strong>Bench time varies by 0.5 h across the network. Transit varies by 12.4 h.</strong>
+  Lab capacity is not the constraint.</div>
+</section>
+
+<section>
+  <h2>Root cause: breach rate by collection hour</h2>
+  <p class="note">Collection centres run fixed courier pickups. Samples drawn during the
+  07:00&ndash;09:00 fasting peak wait hours for the first run; samples drawn after the last
+  run sit overnight. The 10:00 trough is the slot immediately before a scheduled pickup.</p>
+  <svg viewBox="0 0 860 260" role="img" aria-label="Breach rate by collection hour"><line x1="44" y1="218.0" x2="840" y2="218.0" stroke="var(--line)" stroke-width="1"/><text x="37" y="221.0" font-size="10.5" fill="var(--muted)" text-anchor="end">0%</text><line x1="44" y1="167.0" x2="840" y2="167.0" stroke="var(--line)" stroke-width="1"/><text x="37" y="170.0" font-size="10.5" fill="var(--muted)" text-anchor="end">25%</text><line x1="44" y1="116.0" x2="840" y2="116.0" stroke="var(--line)" stroke-width="1"/><text x="37" y="119.0" font-size="10.5" fill="var(--muted)" text-anchor="end">50%</text><line x1="44" y1="65.0" x2="840" y2="65.0" stroke="var(--line)" stroke-width="1"/><text x="37" y="68.0" font-size="10.5" fill="var(--muted)" text-anchor="end">75%</text><line x1="44" y1="14.0" x2="840" y2="14.0" stroke="var(--line)" stroke-width="1"/><text x="37" y="17.0" font-size="10.5" fill="var(--muted)" text-anchor="end">100%</text><rect x="47.0" y="104.8" width="47.1" height="113.2" fill="var(--bad)" rx="2" opacity=".85"><title>07:00 — 55.5% breached, 6.5 h transit, 1244 tests</title></rect><text x="70.5" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">07</text><rect x="100.1" y="125.8" width="47.1" height="92.2" fill="var(--transit)" rx="2" opacity=".85"><title>08:00 — 45.2% breached, 5.5 h transit, 2701 tests</title></rect><text x="123.6" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">08</text><rect x="153.1" y="152.7" width="47.1" height="65.3" fill="var(--transit)" rx="2" opacity=".85"><title>09:00 — 32.0% breached, 4.9 h transit, 3471 tests</title></rect><text x="176.7" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">09</text><rect x="206.2" y="171.3" width="47.1" height="46.7" fill="var(--good)" rx="2" opacity=".85"><title>10:00 — 22.9% breached, 3.8 h transit, 2929 tests</title></rect><text x="229.7" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">10</text><rect x="259.3" y="139.5" width="47.1" height="78.5" fill="var(--transit)" rx="2" opacity=".85"><title>11:00 — 38.5% breached, 4.2 h transit, 1876 tests</title></rect><text x="282.8" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">11</text><rect x="312.3" y="120.1" width="47.1" height="97.9" fill="var(--transit)" rx="2" opacity=".85"><title>12:00 — 48.0% breached, 6.1 h transit, 1296 tests</title></rect><text x="335.9" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">12</text><rect x="365.4" y="135.4" width="47.1" height="82.6" fill="var(--transit)" rx="2" opacity=".85"><title>13:00 — 40.5% breached, 5.7 h transit, 1071 tests</title></rect><text x="388.9" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">13</text><rect x="418.5" y="149.0" width="47.1" height="69.0" fill="var(--transit)" rx="2" opacity=".85"><title>14:00 — 33.8% breached, 4.5 h transit, 1040 tests</title></rect><text x="442.0" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">14</text><rect x="471.5" y="136.4" width="47.1" height="81.6" fill="var(--transit)" rx="2" opacity=".85"><title>15:00 — 40.0% breached, 7.3 h transit, 1206 tests</title></rect><text x="495.1" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">15</text><rect x="524.6" y="133.1" width="47.1" height="84.9" fill="var(--transit)" rx="2" opacity=".85"><title>16:00 — 41.6% breached, 8.3 h transit, 1374 tests</title></rect><text x="548.1" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">16</text><rect x="577.7" y="113.3" width="47.1" height="104.7" fill="var(--bad)" rx="2" opacity=".85"><title>17:00 — 51.3% breached, 11.8 h transit, 1953 tests</title></rect><text x="601.2" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">17</text><rect x="630.7" y="116.6" width="47.1" height="101.4" fill="var(--transit)" rx="2" opacity=".85"><title>18:00 — 49.7% breached, 11.9 h transit, 1563 tests</title></rect><text x="654.3" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">18</text><rect x="683.8" y="49.7" width="47.1" height="168.3" fill="var(--bad)" rx="2" opacity=".85"><title>19:00 — 82.5% breached, 16.7 h transit, 918 tests</title></rect><text x="707.3" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">19</text><rect x="736.9" y="21.3" width="47.1" height="196.7" fill="var(--bad)" rx="2" opacity=".85"><title>20:00 — 96.4% breached, 17.4 h transit, 332 tests</title></rect><text x="760.4" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">20</text><rect x="789.9" y="15.6" width="47.1" height="202.4" fill="var(--bad)" rx="2" opacity=".85"><title>22:00 — 99.2% breached, 16.3 h transit, 119 tests</title></rect><text x="813.5" y="235" font-size="10.5" fill="var(--muted)" text-anchor="middle">22</text><polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" points="70.5,147.9 123.6,158.7 176.7,165.1 229.7,177.0 282.8,172.7 335.9,152.2 388.9,156.5 442.0,169.5 495.1,139.3 548.1,128.5 601.2,90.7 654.3,89.6 707.3,37.9 760.4,30.3 813.5,42.2"/><circle cx="70.5" cy="147.9" r="2.6" fill="var(--accent)"/><circle cx="123.6" cy="158.7" r="2.6" fill="var(--accent)"/><circle cx="176.7" cy="165.1" r="2.6" fill="var(--accent)"/><circle cx="229.7" cy="177.0" r="2.6" fill="var(--accent)"/><circle cx="282.8" cy="172.7" r="2.6" fill="var(--accent)"/><circle cx="335.9" cy="152.2" r="2.6" fill="var(--accent)"/><circle cx="388.9" cy="156.5" r="2.6" fill="var(--accent)"/><circle cx="442.0" cy="169.5" r="2.6" fill="var(--accent)"/><circle cx="495.1" cy="139.3" r="2.6" fill="var(--accent)"/><circle cx="548.1" cy="128.5" r="2.6" fill="var(--accent)"/><circle cx="601.2" cy="90.7" r="2.6" fill="var(--accent)"/><circle cx="654.3" cy="89.6" r="2.6" fill="var(--accent)"/><circle cx="707.3" cy="37.9" r="2.6" fill="var(--accent)"/><circle cx="760.4" cy="30.3" r="2.6" fill="var(--accent)"/><circle cx="813.5" cy="42.2" r="2.6" fill="var(--accent)"/><text x="44" y="254" font-size="11" fill="var(--muted)">Collection hour →</text><text x="840" y="254" font-size="11" fill="var(--accent)" text-anchor="end">— avg transit hours</text></svg>
+  <div class="callout">A 19:00 draw averages <strong>16.7 hours in transit</strong> before a
+  technician touches it &mdash; against 3.8 hours for a 10:00 draw.</div>
+</section>
+
+<section>
+  <h2>Branch scorecard</h2>
+  <p class="note">Ordered by SLA adherence. The two worst performers are also the two
+  lowest-volume sites, which is the opposite of what a capacity problem looks like.</p>
+  <div class="scroll"><table><thead><tr><th>Branch</th><th>Type</th><th class="n">Registration (h)</th><th class="n">Transit (h)</th><th class="n">Bench (h)</th><th class="n">SLA adherence</th></tr></thead><tbody><tr><td>Bharuch Collection Centre</td><td><span class="tag">centre</span></td><td class="n">0.7</td><td class="n">12.7</td><td class="n">10.0</td><td class="n"><span class="bad">20.4%</span></td></tr><tr><td>Waghodia Collection Centre</td><td><span class="tag">centre</span></td><td class="n">0.8</td><td class="n">12.1</td><td class="n">10.0</td><td class="n"><span class="bad">39.8%</span></td></tr><tr><td>Nizampura Collection Centre</td><td><span class="tag">centre</span></td><td class="n">0.7</td><td class="n">7.2</td><td class="n">9.9</td><td class="n"><span class="bad">53.4%</span></td></tr><tr><td>Manjalpur Collection Centre</td><td><span class="tag">centre</span></td><td class="n">0.8</td><td class="n">3.6</td><td class="n">9.9</td><td class="n"><span class="">73.4%</span></td></tr><tr><td>Karelibaug Collection Centre</td><td><span class="tag">centre</span></td><td class="n">0.8</td><td class="n">3.2</td><td class="n">10.0</td><td class="n"><span class="">77.2%</span></td></tr><tr><td>Alkapuri Hub Lab</td><td><span class="tag">hub</span></td><td class="n">1.2</td><td class="n">0.3</td><td class="n">9.5</td><td class="n"><span class="good">91.8%</span></td></tr><tr><td>Gotri Hub Lab</td><td><span class="tag">hub</span></td><td class="n">1.1</td><td class="n">0.3</td><td class="n">9.7</td><td class="n"><span class="good">91.8%</span></td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Revenue leakage by payer</h2>
+  <p class="note">By branch, leakage is a flat ~9% everywhere and reads as an unavoidable
+  cost of doing business. Segmented by who pays, it separates into three unrelated
+  problems with three different owners.</p>
+  <div class="scroll"><table><thead><tr><th>Payer</th><th class="n">Billed</th><th class="n">Collected</th><th class="n">Gap</th><th class="n">Gap %</th></tr></thead><tbody><tr><td>insurance</td><td class="n">₹61.83 L</td><td class="n">₹48.40 L</td><td class="n">₹13.43 L</td><td class="n"><span class="bad">21.7%</span></td></tr><tr><td>corporate</td><td class="n">₹38.70 L</td><td class="n">₹32.36 L</td><td class="n">₹6.34 L</td><td class="n"><span class="bad">16.4%</span></td></tr><tr><td>self-pay</td><td class="n">₹1.69 Cr</td><td class="n">₹1.65 Cr</td><td class="n">₹4.29 L</td><td class="n"><span class="">2.5%</span></td></tr></tbody></table></div>
+  <div class="callout">Insurance leakage alone is <strong>₹8.9 lakh a year</strong> and had
+  no assigned owner at the time of review.</div>
+</section>
+
+<section>
+  <h2>Discount authorisation</h2>
+  <p class="note">Every reason code clusters near 11&ndash;12%, consistent with the published
+  concession policy &mdash; except one.</p>
+  <div class="scroll"><table><thead><tr><th>Reason code</th><th class="n">Orders</th><th class="n">Avg depth</th><th class="n">Total given</th></tr></thead><tbody><tr><td>management approval</td><td class="n">876</td><td class="n"><span class="bad">22.3%</span></td><td class="n">₹2.69 L</td></tr><tr><td>camp package</td><td class="n">1,207</td><td class="n"><span class="">11.6%</span></td><td class="n">₹2.05 L</td></tr><tr><td>doctor courtesy</td><td class="n">1,021</td><td class="n"><span class="">11.5%</span></td><td class="n">₹1.76 L</td></tr><tr><td>corporate tariff</td><td class="n">1,356</td><td class="n"><span class="">11.5%</span></td><td class="n">₹2.43 L</td></tr><tr><td>senior citizen</td><td class="n">1,412</td><td class="n"><span class="">11.4%</span></td><td class="n">₹2.48 L</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Thinnest contribution margins</h2>
+  <p class="note">Contribution margin = (price &minus; variable cost) &divide; price. Excludes fixed
+  overhead deliberately. Every test in the bottom band is outsourced &mdash; the lab is
+  acting as a reseller and keeping a small spread.</p>
+  <div class="scroll"><table><thead><tr><th>Test</th><th>Fulfilment</th><th class="n">Volume</th><th class="n">Margin</th></tr></thead><tbody><tr><td>Karyotyping</td><td><span class="tag">outsourced</span></td><td class="n">391</td><td class="n"><span class="bad">10.0%</span></td></tr><tr><td>COVID-19 RT-PCR</td><td><span class="tag">outsourced</span></td><td class="n">824</td><td class="n"><span class="bad">21.0%</span></td></tr><tr><td>Antinuclear Antibody</td><td><span class="tag">outsourced</span></td><td class="n">388</td><td class="n"><span class="bad">30.8%</span></td></tr><tr><td>Anti-TPO Antibody</td><td><span class="tag">outsourced</span></td><td class="n">432</td><td class="n"><span class="bad">34.7%</span></td></tr><tr><td>Vitamin B12</td><td><span class="tag">outsourced</span></td><td class="n">1,613</td><td class="n"><span class="">46.7%</span></td></tr><tr><td>Vitamin D (25-OH)</td><td><span class="tag">outsourced</span></td><td class="n">2,408</td><td class="n"><span class="">48.6%</span></td></tr><tr><td>Serum Ferritin</td><td><span class="tag">in-house</span></td><td class="n">1,120</td><td class="n"><span class="">57.5%</span></td></tr><tr><td>Blood Culture & Sensitivity</td><td><span class="tag">in-house</span></td><td class="n">378</td><td class="n"><span class="">57.8%</span></td></tr><tr><td>Wound Swab Culture</td><td><span class="tag">in-house</span></td><td class="n">425</td><td class="n"><span class="">61.5%</span></td></tr><tr><td>Dengue NS1 + IgG/IgM</td><td><span class="tag">in-house</span></td><td class="n">1,189</td><td class="n"><span class="">62.5%</span></td></tr></tbody></table></div>
+</section>
+
+<footer>
+  Generated from <code>data/lab.db</code> by <code>dashboard/build_dashboard.py</code>.
+  Figures are reproducible from the committed generator seed.
+</footer>
+
+</div></body></html>
